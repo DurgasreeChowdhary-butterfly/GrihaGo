@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum: #35105c;
+  --color-ivory: #faf9f7;
+  --color-plum-deep: #240a40;
+  --color-gold: #d6a84f;
+  --color-gold-deep: #8a6114;
+  --color-sand: #f5efe6;
+  --color-ink: #231a2e;
+  --color-mute: #6b6275;
+  --color-line: #e8e4ec;
+  --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { @apply bg-ivory text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display text-plum tracking-tight; }
+  h1 { @apply text-3xl md:text-5xl leading-tight; }
+  h2 { @apply text-2xl md:text-3xl; }
+  h3 { @apply text-lg; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+  input, select, textarea { @apply w-full rounded-xl min-h-11 border border-line bg-white px-3 py-2.5 text-base; }
+  input[type="checkbox"], input[type="radio"] { @apply w-5 h-5 min-h-0 shrink-0 accent-plum; }
+  label > span:first-child { @apply block text-sm text-mute mb-1; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4; }
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-plum px-5 py-2.5 text-sm font-medium text-white transition hover:opacity-90 disabled:opacity-40 cursor-pointer; }
+  .btn-ghost { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-plum/25 px-5 py-2.5 text-sm font-medium text-plum transition hover:border-plum disabled:opacity-40 cursor-pointer; }
+  .card { @apply rounded-2xl border border-line bg-white p-4 md:p-5; }
+  /* One-line row that scrolls sideways on phones, edge to edge. */
+  .rail { @apply -mx-4 flex gap-2 overflow-x-auto px-4 pb-1; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .pill { @apply inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-4 text-sm text-ink transition hover:border-plum; }
+  .pill[aria-pressed="true"], .pill[aria-current="page"] { @apply border-plum bg-plum text-white; }
+  /* Fixed action bar on phones; an ordinary block from the lg breakpoint up. */
+  .dock { @apply fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white px-4 pt-3 lg:static lg:z-auto lg:border-0 lg:p-0; }
+  @media (width < 64rem) { .dock { padding-bottom: calc(0.75rem + env(safe-area-inset-bottom)); box-shadow: 0 -6px 20px rgb(53 16 92 / 0.08); } }
+  details > summary.faq { @apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-medium; }
+  summary.faq::-webkit-details-marker { display: none; }
+  summary.faq::after { content: "+"; @apply text-xl text-gold-deep; }
+  details[open] > summary.faq::after { content: "−"; }
+  .chip { @apply inline-block rounded-full border border-line px-3 py-1 text-xs text-mute; }
+  .rule { @apply h-px w-12 bg-gold; }
+  .table { @apply w-full text-sm [&_td]:border-t [&_td]:border-line [&_td]:p-2 [&_td]:align-top [&_th]:p-2 [&_th]:text-left [&_th]:text-mute [&_th]:font-medium; }
+}

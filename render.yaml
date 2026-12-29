@@ -1,0 +1,35 @@
+# Render Blueprint: the website and its PostgreSQL database.
+# Free plans suit a trial only: the site sleeps when idle, the database expires, and uploaded photos are lost
+# on restart. Before launch, use paid plans, and add a disk (set UPLOAD_DIR to its path) or S3.
+databases:
+  - name: grihago-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: grihago
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    # Migrations and seeding are safe to repeat; seeding never overwrites existing rows.
+    startCommand: export APP_URL="${APP_URL:-$RENDER_EXTERNAL_URL}"; npm run db:migrate && npm run db:seed && npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase: { name: grihago-db, property: connectionString }
+      - key: SESSION_SECRET
+        generateValue: true
+      # First owner sign-in for /admin. Render asks for both. The password needs 10 or more characters.
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Until the MSG91 keys are added, checkout is a booking request form. Never use "console" on a public site.
+      - key: OTP_PROVIDER
+        value: msg91

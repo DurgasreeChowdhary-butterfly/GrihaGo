@@ -1,0 +1,9 @@
+node_modules
+.next
+.env*
+!.env.example
+uploads
+*.tsbuildinfo
+tests/screenshots
+tests/server.log
+tests/results.json
